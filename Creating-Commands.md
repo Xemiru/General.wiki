@@ -1,5 +1,3 @@
-# Creating Commands
-
 Commands are the main flesh of any command system, and General makes it relatively simple to make them. A builder for commands is provided in a static method of the `Command` class. Commands can have various properties to them each of which can be set through the builder. A quick description of each is listed below. **Bolded properties are required.**
 
 |Property|Description|
