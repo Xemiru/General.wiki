@@ -4,7 +4,7 @@ If you'd like to embed General's systems into something else, you may want to pa
 
 The context of commands should hold metadata about the execution of the command. If you have a user-based system where multiple users could call a command, you may want to add a sender property. You should probably also change the `sendMessage` and `sendError` methods.
 
-Keep in mind that various messages from errors may make use of the newline character.
+Keep in mind that various messages from commands and errors may make use of the newline character.
 
 At that point, the `sendMessage` and `sendError` methods residing in `CommandManager` may become obsolete. It's up to you whether or not they need to be kept.
 
