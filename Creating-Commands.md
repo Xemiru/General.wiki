@@ -45,6 +45,8 @@ The context of the command lets you know information about how the command was e
 
 The most special part of General is the Arguments object, as it is the core worker behind all of its special features -- namely, syntax generation and argument parsing.
 
+[You might wanna read about argument parsers here, first.](https://github.com/Xemiru/General/wiki/Argument-Parsers)
+
 Arguments are parsed using the `write` methods (alternatively the `named` methods if you want to change the typename). The write methods dictate the syntax of your command using the parsers you pass to it, and processes user input into the tokens you can use. You can retrieve the parsed parameters in the same order you declared them in using the `next` method.
 
 ```java
