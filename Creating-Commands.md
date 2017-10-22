@@ -87,7 +87,7 @@ public void execute(CommandContext ctx, Arguments args) {
 >args.named("amount", NUMBER, it -> it > 0, "amount must be at least one")
 >```
 
-Calling the `next` method will "lock in" the user's input. This doesn't necessarily mean anything -- you can still add more parameters after calling next and extend syntax even further. The next method is what causes any user errors to come to light, however. Should the user provide bad input, the `write` methods will hold the error until the `next` method is called. A `SyntaxException` will be thrown -- though in most cases, you won't need to care about it as the command manager who ran the command will catch it and notify the user of their error.
+The `next` method is what causes any user errors to come to light, though calling it does not prevent one from adding more parameters. Should the user provide bad input, the `write` methods will hold the error until the `next` method is called. A `SyntaxException` will be thrown -- though in most cases, you won't need to care about it as the command manager who ran the command will catch it and notify the user of their error.
 
 ### The `dry` Parameter
 
