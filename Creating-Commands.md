@@ -41,7 +41,7 @@ The context of the command lets you know information about how the command was e
 };
 ```
 
-Contexts may also have custom properties, retrievable from the `<T>getCustom(String)` method. These custom properties may be set by a context factory in the call to the `CommandManager`. These properties should allow you to introduce more meta information like a user object, a permissions value, etc.
+Contexts may also have custom properties, retrievable from the `<T>getCustom(String)` method. These custom properties may be set by [a context factory in the call to the `CommandManager`.](https://github.com/Xemiru/General/wiki/The-Command-Manager) These properties should allow you to introduce more meta information like a user object, a permissions value, etc.
 
 ### The Arguments Object
 
