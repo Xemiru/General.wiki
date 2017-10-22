@@ -57,6 +57,7 @@ This process of declaring syntax is performed in the `FullCommandExecutor`'s `in
 import static com.github.xemiru.general.ArgumentParsers.*;
 
 // ...
+
 @Override
 public void initialize(CommandContext ctx, Arguments args) {
     args.write(NUMBER)
