@@ -1,4 +1,4 @@
-The `CommandManager` object is the main entrypoint for any command execution. It's pretty lightweight; all you need to really do is instantiate it, give it commands and then let it go. User input should be funneled through `handleCommand` (or `completeCommand` if you're also implementing parameter completion).
+The `CommandManager` object is the main entrypoint for any command execution. It's pretty lightweight; all you need to really do is instantiate it, give it commands and then let it go. User input should be funneled through `handleCommand` (and `completeCommand` if you're also implementing parameter completion).
 
 ```java
 CommandManager manager = new CommandManager();
