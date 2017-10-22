@@ -1,4 +1,4 @@
-If you'd like to embed General's systems into something else, you may want to pay attention to the spots in code listed below:
+If you'd like to modify General code and better integrate it into something else, you may want to pay attention to the spots in code listed below:
 
 ### `com.github.xemiru.general.CommandContext`
 
