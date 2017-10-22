@@ -51,7 +51,9 @@ The most special part of General is the Arguments object, as it is the core work
 
 Arguments are parsed using the `write` methods (alternatively the `named` methods if you want to change the typename). The write methods dictate the syntax of your command using the parsers you pass to it, and processes user input into the tokens you can use. You can then retrieve the parsed parameters in the same order you declared them in using the `next` method.
 
-This process of declaring syntax is performed in the `FullCommandExecutor`'s `initialize` method. The nature of the method allows you to do state checks to prevent actual execution of the command when certain conditions aren't met, however **arguments should always be declared first.** Doing otherwise would break anything attempting to harvest the syntax of your command.
+This process of declaring syntax is performed in the `FullCommandExecutor`'s `initialize` method. `CommandException`s are allowed to be thrown in the `initialize` method, permitting one to do state checks to prevent actual execution of the command when certain conditions aren't met. **Arguments should always be declared first, however;** doing otherwise would break anything attempting to harvest the syntax of your command.
+
+If a `CommandException` is thrown during the `initialize` method, the command will fail silently if all the system wanted was the command's syntax.
 
 ```java
 import static com.github.xemiru.general.ArgumentParsers.*;
