@@ -10,7 +10,7 @@ Commands are the main flesh of any command system, and General makes it relative
 
 >**Tip!**
 >
->An alternate command builder can be received by instead calling the `parent()` method. The builder returned houses all the same properties except for `executor`, which is replaced with an `addCommand` method. The resulting command holds all other commands provided to it (including even more parent commands) and comes with a `help` subcommand.
+>An alternate command builder can be received by instead calling the `parent()` method. The builder returned houses all the same properties with an additional `addCommand` method. The resulting command holds all other commands provided to it (including even more parent commands) and comes with a `help` subcommand.
 
 ### Example
 
@@ -32,7 +32,7 @@ Command helloWorld = Command.builder()
 
 ### The Command Context
 
-The context of the command lets you know information about how the command was executed. This doesn't really contain too much; it's mostly meta information like what command was executed, the alias used to execute the command, etc. The most interesting part of it is that it is a command's main way to communicate with the person who sent the command, using its `sendMessage` method.
+The context of the command lets you know information about how the command was executed. This doesn't really contain too much; it's mostly meta information like what command was executed, the alias used to execute the command, etc. The context is also a command's main way to communicate with the person who sent the command, using its `sendMessage` method.
 
 ```java
 (ctx, args, dry) -> {
@@ -40,6 +40,8 @@ The context of the command lets you know information about how the command was e
     ctx.sendMessage("Hello, user!");
 };
 ```
+
+Contexts may also have custom properties, retrievable from the `<T>getCustom(String)` method. These custom properties may be set by a context factory in the call to the `CommandManager`. These properties should allow you to introduce more meta information like a user object, a permissions value, etc.
 
 ### The Arguments Object
 
