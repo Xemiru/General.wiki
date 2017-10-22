@@ -28,17 +28,17 @@ Command helloWorld = Command.builder()
 
 # Executors
 
-`CommandExecutor` objects hold the main execution logic for a command. It's a functional interface, meaning it's easy for you to define in code simply using a lambda. The parameters passed to its `execute` method have their own special features, and this section will go over each.
+`CommandExecutor` objects hold the main execution logic for a command. `FullCommandExecutor` should be implemented for executors intending to exist as their own class, though one can use `CommandExecutor` for a quick lambda implementation. 
 
 ### The Command Context
 
 The context of the command lets you know information about how the command was executed. This doesn't really contain too much; it's mostly meta information like what command was executed, the alias used to execute the command, etc. The context is also a command's main way to communicate with the person who sent the command, using its `sendMessage` method.
 
 ```java
-(ctx, args, dry) -> {
-    if(dry) return;
+@Override
+public void execute(CommandContext ctx, Arguments args) {
     ctx.sendMessage("Hello, user!");
-};
+}
 ```
 
 Contexts may also have custom properties, retrievable from the `<T>getCustom(String)` method. These custom properties may be set by [a context factory in the call to the `CommandManager`.](https://github.com/Xemiru/General/wiki/The-Command-Manager) These properties should allow you to introduce more meta information like a user object, a permissions value, etc.
@@ -49,24 +49,31 @@ The most special part of General is the Arguments object, as it is the core work
 
 [You might wanna read about argument parsers here, first.](https://github.com/Xemiru/General/wiki/Argument-Parsers)
 
-Arguments are parsed using the `write` methods (alternatively the `named` methods if you want to change the typename). The write methods dictate the syntax of your command using the parsers you pass to it, and processes user input into the tokens you can use. You can retrieve the parsed parameters in the same order you declared them in using the `next` method.
+Arguments are parsed using the `write` methods (alternatively the `named` methods if you want to change the typename). The write methods dictate the syntax of your command using the parsers you pass to it, and processes user input into the tokens you can use. You can then retrieve the parsed parameters in the same order you declared them in using the `next` method.
+
+This process of declaring syntax is performed in the `FullCommandExecutor`'s `initialize` method. The nature of the method allows you to do state checks to prevent actual execution of the command when certain conditions aren't met, however **arguments should always be declared first.** Doing otherwise would break anything attempting to harvest the syntax of your command.
 
 ```java
 import static com.github.xemiru.general.ArgumentParsers.*;
 
 // ...
-
-(ctx, args, dry) -> {
+@Override
+public void initialize(CommandContext ctx, Arguments args) {
     args.write(NUMBER)
         .write(INTEGER)
         .write(STRING);
 
-    if(dry) return;
+    if(System.currentTimeMillis() < 1522540800000)
+        throw new CommandException("Can't run this command before April Fools, 2018!");
+}
+
+@Override
+public void execute(CommandContext ctx, Arguments args) {
     double num = args.next();
     int intt = args.next();
     String str = args.next();
     // do stuff with these
-};
+}
 ```
 
 >**Tip!**
@@ -77,29 +84,42 @@ import static com.github.xemiru.general.ArgumentParsers.*;
 >args.named("amount", NUMBER, it -> it > 0, "amount must be at least one")
 >```
 
-Calling the `next` method will "lock in" the user's input. This doesn't necessarily mean anything -- you can still add more parameters after calling next and extend syntax even further. The next method is what causes any user errors to come to light, however. Should the user provide bad input, the `write` methods will hold the error until the next method is called. A `SyntaxException` will be thrown -- though in most cases, you won't need to care about it as the command manager who ran the command will catch it and notify the user of their error.
+Calling the `next` method will "lock in" the user's input. This doesn't necessarily mean anything -- you can still add more parameters after calling next and extend syntax even further. The next method is what causes any user errors to come to light, however. Should the user provide bad input, the `write` methods will hold the error until the `next` method is called. A `SyntaxException` will be thrown -- though in most cases, you won't need to care about it as the command manager who ran the command will catch it and notify the user of their error.
 
 ### The `dry` Parameter
 
-Each example of a `CommandExecutor` so far always stopped execution of actual command logic when this `dry` parameter was true. This is because the `dry` parameter indicates that the execution is a dry-run; you aren't meant to actually cause any effects. A dry-run of a command happens when all the system wants is your syntax declaration and nothing more, to do things like reporting the correct usage of syntax to a user or to run command completions. Attempting to perform command logic during a dry run isn't the best idea, since you'd be running command logic when the user _hasn't requested it._ To further prevent bad things from happening, **the `Arguments` object will not allow you to call `next()` if it notices its context is being dry-run.**
+If you've chosen to implement a `CommandExecutor` instead of a `FullCommandExecutor`, the `dry` parameter determines whether or not we're calling _only `initialize`_, or both `initialize` and `execute`. The `FullCommandExecutor` follows this rule when it implements `CommandExecutor`'s `execute` itself:
 
-In standard usage, a dry run happens..
-* .. when tab completion is requested
-* .. when something requests the command's syntax and it doesn't have a static syntax set
+```java
+@Override
+default void execute(CommandContext context, Arguments args, boolean dry) {
+    this.initialize(context, args);
+    if(!dry) this.execute(context, args);
+}
+```
 
 ### Error handling
 
-Should you feel something bad may happen during your command, it is up to you to throw a `CommandException`. The command system will recognize this as a foreseen failure, and pass the message within the exception onto the user. Alternatively, if the error happened because of bad user input that couldn't be caught by argument parsing, you can throw a `SyntaxException` to pass a message _and_ show the correct syntax of your command.
+Should you feel something bad may happen during your command, it is up to you to throw a `CommandException`. The command system will recognize this as a foreseen failure, and pass the message within the exception onto the user. 
 
 ```java
-(ctx, args, dry) -> {
-    args.write(NUMBER);
-    if(dry) return;
+@Override
+public void initialize(CommandContext ctx, Arguments args) {
+    args.write(STRING);
+}
 
-    double num = args.next();
-    if(num == 0) throw new CommandException("Number can't be zero!");
-    // ...
-};
+@Override
+public void execute(CommandContext ctx, Arguments args) {
+    int i;
+
+    try {
+        i = Integer.parseInt(args.next());
+    } catch(NumberFormatException e) {
+        throw new CommandException("Not a number!");
+    }
+
+    // side note: the INTEGER parser exists and you could do this with args.write(INTEGER) instead
+}
 ```
 
 Any other exceptions that occur during the execution runtime of a command is considered a crash; the system will report it to the user accordingly.
