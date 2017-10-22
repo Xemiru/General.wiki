@@ -10,7 +10,7 @@ manager.handleCommand(userInput);
 
 The `handleCommand` and `completeCommand` methods also have two overloads, adding the ability to use a context factory function and to supply your own set of commands. The context factory is important for custom environments who need to add extra data to context objects, as this allows you to either return your own context object or modify the one given to the factory.
 
-```
+```java
 cm.handleCommand("help", ctx -> ctx
     .setCustom("user", "My username!")
     .setCustom("email", "notarealemail@goaway.hi")
@@ -21,7 +21,7 @@ cm.handleCommand("help", ctx -> ctx
 
 The command manager allows you to set a pre-executor which runs right before a command's executor. The pre-executor receives the `CommandContext` object that the `CommandExecutor` will receive and allows extra checks to be made prior to the execution of a command. Should the pre-executor return a non-empty `Optional<String>`, it is assumed that the pre-executor does not want the command to be ran. The system will throw a `CommandException` with the message contained by the `Optional` if it is not being dry-ran, otherwise the command silently fails.
 
-```
+```java
 cm.setPreExecutor(ctx -> {
     String user = ctx.getCustom("user");
     int permission = ctx.getCustom("permission");
