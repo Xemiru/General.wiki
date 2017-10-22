@@ -10,9 +10,7 @@ At that point, the `sendMessage` and `sendError` methods residing in `CommandMan
 
 ### `com.github.xemiru.general.CommandManager`
 
-Execution of commands may need to be different in some use cases. Refer to the private `processCommand` method in the command manager to see how you should try to reimplement command execution. The `handleCommand` and `completeCommand` methods, as well as `processCommand` itself may become obsolete after reimplementation.
-
-Registration of commands might need to be different as well, in which case one should look to change the `addCommands` and `removeCommands` methods.
+Registration and execution of commands may need to be different in some use cases. You can either delegate to the CommandManager methods, or refer to the private `processCommand` method in the command manager to see how you should try to reimplement command execution. The `handleCommand` and `completeCommand` methods, as well as `processCommand` itself may become obsolete after reimplementation.
 
 ### `com.github.xemiru.general.stock.HelpExecutor`
 
