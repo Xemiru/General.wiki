@@ -2,4 +2,7 @@
 
 A worry-free command system.
 
-Read the pages listed on the right to get started. If you wish to embed General's command system into one of your own projects or another environment, see [Adapting General](https://github.com/Xemiru/General/wiki/Adapting-General).
+* [The Command Manager](https://github.com/Xemiru/General/wiki/The-Command-Manager)
+* [Creating Commands](https://github.com/Xemiru/General/wiki/Creating-Commands)
+
+Read the two pages above to get started.
