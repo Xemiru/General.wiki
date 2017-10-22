@@ -51,9 +51,7 @@ The most special part of General is the Arguments object, as it is the core work
 
 Arguments are parsed using the `write` methods (alternatively the `named` methods if you want to change the typename). The write methods dictate the syntax of your command using the parsers you pass to it, and processes user input into the tokens you can use. You can then retrieve the parsed parameters in the same order you declared them in using the `next` method.
 
-This process of declaring syntax is performed in the `FullCommandExecutor`'s `initialize` method. `CommandException`s are allowed to be thrown in the `initialize` method, permitting one to do state checks to prevent actual execution of the command when certain conditions aren't met. **Arguments should always be declared first, however;** doing otherwise would break anything attempting to harvest the syntax of your command.
-
-If a `CommandException` is thrown during the `initialize` method, the command will fail silently if all the system wanted was the command's syntax.
+This process of declaring syntax is performed in the `FullCommandExecutor`'s `initialize` method.
 
 ```java
 import static com.github.xemiru.general.ArgumentParsers.*;
@@ -65,9 +63,6 @@ public void initialize(CommandContext ctx, Arguments args) {
     args.write(NUMBER)
         .write(INTEGER)
         .write(STRING);
-
-    if(System.currentTimeMillis() < 1522540800000)
-        throw new CommandException("Can't run this command before April Fools, 2018!");
 }
 
 @Override
@@ -88,6 +83,8 @@ public void execute(CommandContext ctx, Arguments args) {
 >```
 
 The `next` method is what causes any user errors to come to light, though calling it does not prevent one from adding more parameters. Should the user provide bad input, the `write` methods will hold the error until the `next` method is called. A `SyntaxException` will then be thrown -- though in most cases, you won't need to care about it as the command manager who ran the command will catch it and notify the user of their error.
+
+Because user error isn't shown until the first call to `next()`, you can perform state checks prior to calling it for the first time to ensure the command runs in its preferred environment. It is recommended to do so to make sure the user finds out that the command can't be ran **first** before being notified of their errors in input.
 
 ### The `dry` Parameter
 
