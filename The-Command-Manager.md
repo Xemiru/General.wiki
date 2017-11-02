@@ -10,12 +10,7 @@ manager.handleCommand(userInput);
 
 The `handleCommand` and `completeCommand` methods also have two overloads, adding the ability to use a context factory function and to supply your own set of commands. The context factory is important for custom environments who need to add extra data to context objects, as this allows you to either return your own context object or modify the one given to the factory.
 
-```java
-cm.handleCommand("help", ctx -> ctx
-    .setCustom("user", "My username!")
-    .setCustom("email", "notarealemail@goaway.hi")
-    .setCustom("permission", 99));
-```
+See [Custom Properties](https://github.com/Xemiru/General/wiki/Custom-Properties) for information on assigning custom properties for `CommandContext` objects.
 
 ## Pre-executors
 
