@@ -11,6 +11,8 @@ Commands are the main flesh of any command system, and General makes it relative
 >**Tip!**
 >
 >An alternate command builder can be received by instead calling the `parent()` method. The builder returned houses all the same properties with an additional `addCommand` method. The resulting command holds all other commands provided to it (including even more parent commands) and comes with a `help` subcommand.
+>
+>The parent command's executor property becomes the fallback executor called when no parameters are passed during the command's execution.
 
 ### Example
 
