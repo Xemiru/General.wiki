@@ -28,6 +28,10 @@ Command helloWorld = Command.builder()
     .build();
 ```
 
+# Custom Properties
+
+See [Custom Properties](https://github.com/Xemiru/General/wiki/Custom-Properties) for information on assigning custom properties for `Command`s.
+
 # Executors
 
 `CommandExecutor` objects hold the main execution logic for a command. `FullCommandExecutor` should be implemented for executors intending to exist as their own class, though one can use `CommandExecutor` for a quick lambda implementation. 
